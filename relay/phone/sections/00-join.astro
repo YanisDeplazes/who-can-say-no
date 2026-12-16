@@ -1,0 +1,110 @@
+---
+import Head from "../components/Head.astro";
+
+const c = {
+  head: ["Who can", "say no to", "<em>being seen?</em>"],
+  accept: "Accept",
+  waiting: {
+    head: ["One", "moment."],
+  },
+  noRoom: "Scan the code on the screen.",
+  seen: "Look up. The screen just took your picture.",
+  wall: { rows: 9, cols: 4, word: "YES", odd: "NO", oddAt: [0, 3] },
+};
+---
+
+<section class="sec cream join" id="gate">
+  <div class="wall" aria-hidden="true">
+    {Array.from({ length: c.wall.rows }, (_, row) => (
+      <p>
+        {Array.from({ length: c.wall.cols }, (_, col) => {
+          const odd = row === c.wall.oddAt[0] && col === c.wall.oddAt[1];
+          return (
+            <span class={odd ? "no-word" : ""}>
+              {odd ? c.wall.odd : c.wall.word}
+            </span>
+          );
+        })}
+      </p>
+    ))}
+  </div>
+  <p class="seen" hidden>
+    <span class="num" data-number></span>
+    {c.seen}
+  </p>
+
+  <Head data-show="start" lines={c.head} />
+  <button data-show="start" data-join>
+    {c.accept}
+  </button>
+
+  <Head data-show="waiting" hidden lines={c.waiting.head} />
+
+  <p class="mono plain" data-show="noroom" hidden>
+    {c.noRoom}
+  </p>
+</section>
+
+<style lang="scss">
+  @use "../styles/mixins" as *;
+
+  .join {
+    justify-content: center;
+    padding-top: calc(var(--top) + 4svh);
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .wall {
+    position: absolute !important;
+    inset: -4% -8% -4% -8%;
+    z-index: -1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transform: rotate(-4deg);
+    pointer-events: none;
+    font: 400 clamp(64px, 24vw, 120px) / 0.9 var(--title);
+    color: var(--bg);
+    user-select: none;
+
+    p {
+      display: flex;
+      justify-content: space-around;
+      white-space: nowrap;
+    }
+    span {
+      opacity: 0.035;
+    }
+    p:nth-child(3n + 1) span {
+      opacity: 0.06;
+    }
+    p:nth-child(4n + 2) span:nth-child(2) {
+      opacity: 0.1;
+    }
+    .no-word {
+      opacity: 0.4;
+      color: var(--accent);
+    }
+  }
+  .seen {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font: 400 clamp(17px, 4.6vw, 20px) var(--font);
+    line-height: 1.25;
+    color: var(--bg);
+
+    .num {
+      flex: none;
+      background: var(--accent);
+      color: var(--cream);
+    }
+  }
+  .plain {
+    color: var(--muted);
+  }
+  button {
+    @include button;
+  }
+</style>

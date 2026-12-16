@@ -1,0 +1,27 @@
+---
+import Head from "../components/Head.astro";
+import Lines from "../components/Lines.astro";
+import Sources from "../components/Sources.astro";
+
+const c = {
+  head: ["Pressure the", "<em>right place.</em>"],
+  lines: [
+    "In Vevey, Switzerland, the public was asked and said no to 44 cameras around the train station.",
+    "In San Francisco, city agencies and police are banned from using facial recognition.",
+    "In Buenos Aires, a judge stopped the city's facial recognition system after civil society groups took it to court.",
+    "Since the start of 2025, 318 US local governments cancelled or did not renew licence plate reader contracts.",
+    "And after the Guardian's reporting, Microsoft cut some of its services to an Israeli military unit.",
+  ],
+  sources: ["veveyVote", "sfBan", "buenosAires"],
+};
+---
+
+<section class="sec dark pushback" id="s-pushback">
+  <Head lines={c.head} />
+  <div class="side">
+    <Lines items={c.lines} />
+    <Sources keys={c.sources} />
+  </div>
+</section>
+
+<style lang="scss"></style>

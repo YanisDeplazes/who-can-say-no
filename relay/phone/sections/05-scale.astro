@@ -1,0 +1,42 @@
+---
+import Head from "../components/Head.astro";
+import Lines from "../components/Lines.astro";
+import Sources from "../components/Sources.astro";
+import Stats from "../components/Stats.astro";
+import Stat from "../components/Stat.astro";
+import DotGrid from "../components/DotGrid.astro";
+
+const c = {
+  head: ["Dutch municipalities", "<em>public-order cameras.</em>"],
+  stat: {
+    n: "53–61%",
+    text: "of Dutch municipalities had public-order cameras.",
+  },
+  dots: {
+    fill: 53,
+    maybe: 8,
+    caption: "Percentage, based on an estimate from a 2022 study.",
+  },
+  lines: [
+    "Who decides where these cameras go? In Eindhoven it is the mayor, who weighs privacy for everyone and designates the areas.",
+    "The municipality publishes where its public-order cameras are: mostly in the city centre, some fixed and some flexible.",
+  ],
+  sources: ["wodc", "prohic", "designation", "map", "lab", "tnw"],
+};
+---
+
+<section class="sec dark scale" id="s-scale">
+  <Head lines={c.head} />
+  <Stats>
+    <Stat n={c.stat.n}>{c.stat.text}</Stat>
+  </Stats>
+  <DotGrid fill={c.dots.fill} maybe={c.dots.maybe}>
+    {c.dots.caption}
+  </DotGrid>
+  <div class="side">
+    <Lines items={c.lines} />
+    <Sources keys={c.sources} />
+  </div>
+</section>
+
+<style lang="scss"></style>

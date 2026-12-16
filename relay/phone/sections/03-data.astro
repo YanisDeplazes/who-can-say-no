@@ -1,0 +1,97 @@
+---
+import Head from "../components/Head.astro";
+import Lines from "../components/Lines.astro";
+import Sources from "../components/Sources.astro";
+
+const c = {
+  head: ["From a person", "to <em>data.</em>"],
+  caption: "Tap to play again.",
+  steps: ["Photo", "Mosaic", "Two colours", "A number"],
+  noPicture:
+    "You are still indexed, even if you didn't give permission for the camera.",
+  lines: [
+    "Your picture, reduced to values a database can hold, can now be indexed, compared and searched by a system.",
+  ],
+};
+---
+
+<section class="sec dark data" id="s-data">
+  <Head lines={c.head} />
+  <canvas width="360" height="360" aria-label={c.caption}></canvas>
+  <ol class="steps">
+    {c.steps.map((step) => (
+      <li>{step}</li>
+    ))}
+  </ol>
+  <p class="datarow mono">
+    Row <span class="num" data-number></span>
+    <span data-info></span>
+  </p>
+
+  <p class="mono note" data-nopicture hidden>
+    {c.noPicture}
+  </p>
+  <div class="side">
+    <Lines items={c.lines} />
+    <Sources keys={c.sources} />
+  </div>
+</section>
+
+<script>
+  import "../scripts/screens/reduce-picture.js";
+</script>
+
+<style lang="scss">
+  canvas {
+    display: block;
+    width: min(100%, 420px, 38vh);
+    width: min(100%, 420px, 38svh);
+    aspect-ratio: 1;
+    align-self: center;
+    background: #000;
+    image-rendering: pixelated;
+    touch-action: manipulation;
+
+    &.done {
+      outline: 2px solid var(--accent);
+      outline-offset: 4px;
+    }
+  }
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    list-style: none;
+    font: 400 clamp(10px, 2.9vw, 12px) var(--mono);
+    line-height: 1.2;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+
+    li {
+      padding-top: 6px;
+      border-top: 2px solid currentColor;
+      opacity: 0.3;
+      transition: opacity 0.2s;
+
+      &.on {
+        opacity: 1;
+        border-color: var(--accent);
+      }
+    }
+  }
+  .datarow {
+    min-height: 2.6em;
+    font-size: clamp(13px, 3.6vw, 15px);
+    overflow-wrap: anywhere;
+
+    .num {
+      display: inline-block;
+      min-width: 0;
+      height: auto;
+      padding: 1px 8px;
+      font: 700 1em var(--mono);
+      background: var(--accent);
+      color: var(--bg);
+    }
+  }
+</style>

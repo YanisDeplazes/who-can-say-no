@@ -1,0 +1,75 @@
+---
+import Head from "../components/Head.astro";
+import Lines from "../components/Lines.astro";
+import Sources from "../components/Sources.astro";
+
+const c = {
+  head: ["The picture is", "just <em>one</em> part."],
+  lines: [
+    "A surveillance system records more than the picture. It also records where and when it was taken, and by which camera. With that, one person can be found and followed. As a reference, here is the metadata your phone just handed over:",
+  ],
+  rows: [
+    ["device", "device"],
+    ["os", "system"],
+    ["browser", "browser"],
+    ["lang", "language"],
+    ["tz", "time zone"],
+    ["time", "local time"],
+    ["screen", "screen"],
+    ["win", "window"],
+    ["ratio", "pixel ratio"],
+    ["touch", "touch points"],
+    ["cores", "processor cores"],
+    ["mem", "memory"],
+    ["gpu", "graphics"],
+    ["bat", "battery"],
+    ["net", "connection"],
+    ["dark", "colour scheme"],
+    ["cookies", "cookies"],
+    ["cams", "cameras"],
+    ["store", "storage"],
+    ["ref", "came from"],
+    ["langs", "language list"],
+    ["fp", "fingerprint"],
+    ["city", "city"],
+    ["ip", "IP address"],
+  ],
+  sources: ["onvifM", "flockLpr"],
+};
+---
+
+<section class="sec cream took" id="s-took">
+  <Head lines={c.head} />
+  <Lines items={c.lines} />
+  <dl class="rows">
+    {c.rows.map(([key, label]) => (
+      <>
+        <dt hidden>{label}</dt>
+        <dd hidden data-key={key}></dd>
+      </>
+    ))}
+  </dl>
+  <Sources keys={c.sources} />
+</section>
+
+<script>
+  import "../scripts/screens/metadata.js";
+</script>
+
+<style lang="scss">
+  .rows {
+    display: grid;
+    grid-template-columns: minmax(96px, 38%) 1fr;
+    gap: 0 12px;
+    font: 400 clamp(12px, 3.4vw, 14px) var(--mono);
+    line-height: 1.75;
+    border-top: 1px solid var(--rule);
+
+    dt {
+      color: var(--muted);
+    }
+    dd {
+      overflow-wrap: anywhere;
+    }
+  }
+</style>

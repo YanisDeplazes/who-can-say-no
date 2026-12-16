@@ -1,0 +1,41 @@
+---
+import Head from "../components/Head.astro";
+import Lines from "../components/Lines.astro";
+import Sources from "../components/Sources.astro";
+import Count from "../components/Count.astro";
+import Field from "../components/Field.astro";
+
+const c = {
+  count: 83000,
+  head: ["cameras.", "One search.", "One woman."],
+  dots: { caption: "One dot is one camera. One search covered all of them." },
+  lines: [
+    "A Texas officer searched more than 83,000 Flock cameras for a woman after she had an abortion. He logged the reason as “had an abortion, search for female”. Deputies said they were concerned for her safety, but court records show they considered charging her with a crime.",
+    "EFF found hundreds of Flock searches tied to protests and activist groups.",
+    "In Kentucky, an officer was arrested for tracking his ex-girlfriend through Flock more than 2,000 times.",
+    "Who is behind these cameras?",
+  ],
+  sources: ["effTexas", "media404", "effReview", "cnn"],
+};
+---
+
+<section class="sec cream reach" id="s-reach">
+  <Head>
+    <em>
+      <Count to={c.count} plus />
+    </em>{" "}
+    {c.head.map((line, i) => (
+      <>
+        {i > 0 && <br />}
+        {line}
+      </>
+    ))}
+  </Head>
+  <Field total={c.count}>{c.dots.caption}</Field>
+  <div class="side">
+    <Lines items={c.lines} />
+    <Sources keys={c.sources} />
+  </div>
+</section>
+
+<style lang="scss"></style>

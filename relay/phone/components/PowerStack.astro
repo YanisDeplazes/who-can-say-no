@@ -1,0 +1,171 @@
+---
+const { lit = 2, from = 0, owners = false } = Astro.props;
+const blocks = [
+  { n: 4, kind: "INVESTORS", title: "Fund the companies" },
+  { n: 3, kind: "CAMERA COMPANIES", title: "Cameras · software" },
+  { n: 2, kind: "WHO BUYS AND RUNS", title: "Cities · police · owners" },
+  { n: 1, kind: "THE PEOPLE", title: "In front of the lens" },
+];
+const gaps = [
+  { n: 3, down: "Flock: $500M raised" },
+  { n: 2, down: "cameras, software", up: "public money" },
+  { n: 1, down: "not asked", up: "taxes" },
+];
+const W = [300, 270, 240, 210];
+const H = 60;
+const G = 52;
+const y = (n) => 10 + (4 - n) * (H + G);
+const state = (n) => (n > from ? "new" : "on");
+const top = y(lit) - 4;
+const height = y(1) + H + 4 - top;
+---
+
+<svg
+  class="stack"
+  viewBox={`0 ${top} 360 ${height}`}
+  role="img"
+  aria-label="Four blocks from top to bottom: investors, the camera companies, cities and police and owners, and the people in front of the lens. Investors fund the camera companies. Cities and police pay the camera companies public money for cameras and software. The people pay taxes and are not asked."
+>
+  {gaps
+    .filter(({ n }) => n + 1 <= lit)
+    .map(({ n, down, up }) => {
+      const gapTop = y(n + 1) + H;
+      const bottom = y(n);
+      return (
+        <g class={`gap ${state(n + 1)}`} style={`--k:${n + 1 - from}`}>
+          <path d={`M110 ${gapTop + 4} V${bottom - 4}`} class="arrow" />
+          <polygon
+            class="tip"
+            points={`106,${bottom - 10} 114,${bottom - 10} 110,${bottom - 3}`}
+          />
+          <text x="120" y={gapTop + G / 2 + 4} class="say">
+            {down}
+          </text>
+          {up && (
+            <>
+              <path d={`M246 ${bottom - 4} V${gapTop + 4}`} class="arrow" />
+              <polygon
+                class="tip"
+                points={`242,${gapTop + 10} 250,${gapTop + 10} 246,${gapTop + 3}`}
+              />
+              <text x="256" y={gapTop + G / 2 + 4} class="say">
+                {up}
+              </text>
+            </>
+          )}
+        </g>
+      );
+    })}
+
+  {blocks
+    .filter(({ n }) => n <= lit)
+    .map(({ n, kind, title }) => {
+      const w = W[n - 1];
+      const x = (360 - w) / 2;
+      return (
+        <g class={`block ${state(n)} b${n}`} style={`--k:${n - from}`}>
+          <rect x={x} y={y(n)} width={w} height={H} />
+          <text x={x + 12} y={y(n) + 22} class="kind">
+            {kind}
+          </text>
+          <text x={x + 12} y={y(n) + 44} class="title">
+            {title}
+          </text>
+        </g>
+      );
+    })}
+  {owners && (
+    <g class="own new" style="--k:1">
+      <path d={`M351 ${y(1) + 20} V${y(3) + 40}`} class="arrow" />
+      <polygon
+        class="tip"
+        points={`347,${y(3) + 50} 355,${y(3) + 50} 351,${y(3) + 43}`}
+      />
+      <text
+        transform={`translate(344 ${(y(1) + y(3)) / 2 + 40}) rotate(-90)`}
+        class="say side"
+      >
+        they buy doorbells
+      </text>
+      <path d={`M14 ${y(2) + 40} V${y(1) + 20}`} class="arrow" />
+      <polygon
+        class="tip"
+        points={`10,${y(1) + 10} 18,${y(1) + 10} 14,${y(1) + 17}`}
+      />
+      <text
+        transform={`translate(8 ${(y(1) + y(2)) / 2 + 40}) rotate(-90)`}
+        class="say side"
+      >
+        footage, live feeds
+      </text>
+    </g>
+  )}
+</svg>
+
+<style lang="scss">
+  .stack {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+    color: currentColor;
+  }
+  text {
+    font-family: var(--mono);
+    fill: currentColor;
+  }
+  .kind {
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+    opacity: 0.7;
+  }
+  .title {
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .say {
+    font-size: 11.5px;
+    font-weight: 700;
+  }
+  rect {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+  }
+  .b1 rect {
+    fill: var(--accent);
+    stroke: var(--accent);
+  }
+  .b1 text {
+    fill: var(--bg);
+  }
+  .arrow {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+  }
+  .side {
+    font-size: 10px;
+    text-anchor: middle;
+  }
+  .tip {
+    fill: currentColor;
+  }
+  .off {
+    opacity: 0.12;
+  }
+  .new {
+    opacity: 0;
+  }
+  :global(.sec.in) .new {
+    opacity: 1;
+    transition: opacity 0.6s calc(0.4s + var(--k) * 0.3s);
+  }
+  .new rect {
+    stroke-width: 3;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .new {
+      opacity: 1;
+    }
+  }
+</style>

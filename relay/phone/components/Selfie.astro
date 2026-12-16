@@ -1,0 +1,109 @@
+---
+const { square = false } = Astro.props;
+---
+
+<div class:list={["filtered", "empty", { square }]} data-selfie>
+  <img alt="" hidden data-selfie-img />
+  <span class="num" data-number></span>
+</div>
+
+<script>
+  import { on, state } from "../scripts/state.js";
+
+  on("mount", () => {
+    for (const box of document.querySelectorAll("[data-selfie]")) {
+      const img = box.querySelector("[data-selfie-img]");
+      if (!state.mine.img) continue;
+      img.src = state.mine.img;
+      img.hidden = false;
+      box.classList.remove("empty");
+    }
+  });
+</script>
+
+<style lang="scss">
+  .filtered {
+    position: relative;
+    width: 100%;
+    flex: 1;
+    min-height: 0;
+    background: var(--purple);
+    overflow: hidden;
+
+    &.square {
+      flex: none;
+      width: min(52vw, 240px);
+      height: min(52vw, 240px);
+    }
+  }
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: url(#duo);
+  }
+  .num {
+    position: absolute;
+    left: 10px;
+    bottom: 10px;
+    min-width: 0;
+    height: auto;
+    padding: 2px 10px;
+    background: var(--ink);
+    color: var(--purple);
+    font: 700 22px var(--font);
+  }
+  :global(.js) .filtered img {
+    clip-path: inset(0 0 100% 0);
+  }
+  :global(.js .sec.in) .filtered img {
+    clip-path: inset(0);
+    transition: clip-path 1.2s cubic-bezier(0.5, 0, 0.2, 1) 0.5s;
+  }
+  .filtered::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 3px;
+    background: var(--accent);
+    box-shadow: 0 0 14px var(--accent);
+    opacity: 0;
+  }
+  :global(.js .sec.in) .filtered::after {
+    animation: scan 1.2s cubic-bezier(0.5, 0, 0.2, 1) 0.5s;
+  }
+  @keyframes scan {
+    0% {
+      top: 0;
+      opacity: 1;
+    }
+    95% {
+      opacity: 1;
+    }
+    100% {
+      top: calc(100% - 3px);
+      opacity: 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :global(.js) .filtered img {
+      clip-path: none;
+    }
+    .filtered::after {
+      display: none;
+    }
+  }
+  .empty .num {
+    left: 50%;
+    top: 50%;
+    bottom: auto;
+    translate: -50% -50%;
+    font: 400 min(30vw, 140px) var(--title);
+    line-height: 1;
+    background: none;
+    color: var(--ink);
+  }
+</style>

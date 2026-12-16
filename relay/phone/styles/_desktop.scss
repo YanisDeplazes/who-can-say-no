@@ -1,0 +1,223 @@
+// The same story on a wide window: every screen becomes two columns,
+// the headline (and its picture) on the left, the words and sources on the right.
+// Below 1000px it is the phone layout, untouched.
+@media (min-width: 1000px) and (min-height: 540px) {
+  body {
+    max-width: none;
+  }
+  #bar {
+    left: 0;
+    right: 0;
+    width: auto;
+    translate: none;
+    padding-inline: max(40px, 6vw);
+  }
+
+  .sec {
+    --col: minmax(0, 540px);
+    display: grid;
+    grid-template-columns: var(--col) var(--col);
+    justify-content: center;
+    align-content: center;
+    column-gap: clamp(80px, 10vw, 160px);
+    row-gap: 0;
+    padding: calc(var(--top) + 64px) 6vw 72px;
+
+    > * {
+      grid-column: 1;
+      margin-top: 28px;
+    }
+    > :first-child {
+      margin-top: 0;
+    }
+    h2.head {
+      font-size: clamp(48px, min(6.2vw, 8.6svh), 100px);
+    }
+    h2.head.small {
+      font-size: clamp(44px, min(5.2vw, 7.4svh), 84px);
+    }
+    > p.sources {
+      margin-top: 32px;
+    }
+
+    // words + sources: a panel on the right
+    .side {
+      display: block;
+      grid-column: 2;
+      grid-row: 1 / span 8;
+      align-self: center;
+      margin-top: 0;
+      padding: min(48px, 5svh) 52px;
+      background: var(--panel);
+
+      .lines {
+        gap: min(20px, 2.2svh);
+      }
+      .lines p {
+        font-size: clamp(17px, min(1.5vw, 2.5svh), 23px);
+      }
+      .sources {
+        margin-top: 32px;
+        font-size: 14px;
+      }
+    }
+    // a screen with no words or sources (the "safer?" answer) gets no empty panel
+    .side:not(:has(p)) {
+      display: none;
+    }
+    &.dark {
+      --panel: rgb(243 237 218 / 0.06);
+    }
+    &.cream {
+      --panel: rgb(255 255 255 / 0.32);
+    }
+    &.red {
+      --panel: rgb(21 19 15 / 0.12);
+    }
+
+    // pictures and diagrams stay a size that fits the window
+    .stack {
+      width: min(100%, 480px);
+      max-height: 50svh;
+    }
+    figure {
+      margin-inline: 0;
+      figcaption {
+        padding-inline: 0;
+      }
+      img {
+        width: auto;
+        max-width: 100%;
+        max-height: 34svh;
+      }
+    }
+    .field canvas {
+      width: 100%;
+    }
+    .find {
+      width: min(100%, 30svh);
+    }
+    > canvas {
+      width: min(360px, 34svh);
+      height: auto;
+    }
+    > .days,
+    > .grid {
+      max-width: 100%;
+    }
+  }
+
+  // a picture under a headline: the same gap as everything else, lined up with the headline
+  .sec.sec > figure {
+    margin: 28px 0 0;
+  }
+
+  // the first screen: one centred column
+  .sec.join {
+    grid-template-columns: minmax(0, 520px);
+  }
+
+  // you: the two headlines side by side, the scroll cue centred at the bottom
+  .sec.you {
+    > .cue {
+      grid-column: 1 / -1;
+      grid-row: 1;
+      margin-top: 0;
+    }
+    > .head ~ .head,
+    > .denied,
+    > .sources {
+      grid-column: 2;
+    }
+    > .head ~ .head {
+      grid-row: 1;
+      margin-top: 0;
+    }
+  }
+
+  // took: words on the left, the list on the right
+  .sec.took {
+    > .rows {
+      grid-column: 2;
+      grid-row: 1 / span 8;
+      align-self: center;
+      margin-top: 0;
+      padding: 40px 48px;
+      background: var(--panel);
+    }
+  }
+
+  // safe: the question on the left, the buttons on the right
+  .sec.safe > .ask,
+  .sec.final > .ask {
+    margin-top: 28px;
+  }
+  .sec.safe > .ask {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: center;
+    margin-top: 0;
+  }
+  .sec.safe h2.head {
+    font-size: clamp(80px, 9vw, 150px);
+  }
+
+  // carried: the two photos side by side under the headline
+  .sec.carried {
+    grid-template-columns: minmax(0, 262px) minmax(0, 262px) minmax(0, 480px);
+    column-gap: clamp(32px, 3vw, 48px);
+    > .head {
+      grid-column: 1 / span 2;
+    }
+    > figure {
+      grid-row: 2;
+      img {
+        width: 100%;
+        max-height: none;
+      }
+    }
+    > figure:nth-of-type(1) {
+      grid-column: 1;
+    }
+    > figure:nth-of-type(2) {
+      grid-column: 2;
+    }
+    > .side {
+      grid-column: 3;
+    }
+  }
+
+  // the last screen: the question left (wider); your picture, your number and the eye right
+  .sec.final {
+    grid-template-columns: minmax(0, 700px) minmax(0, 360px);
+    h2.head {
+      grid-row: 1 / span 3;
+      font-size: clamp(44px, min(5.2vw, 7.6svh), 84px);
+    }
+    > .lines {
+      grid-row: 4;
+    }
+    > .ask {
+      grid-row: 5;
+    }
+    > .you,
+    > .filtered {
+      grid-column: 2;
+      justify-self: center;
+    }
+    > .you {
+      grid-row: 1;
+      margin-top: 0;
+    }
+    > .filtered {
+      grid-row: 2;
+    }
+  }
+  .sec.final > .eye {
+    grid-column: 2;
+    grid-row: 3;
+    align-self: center;
+    justify-self: center;
+    width: min(24vw, 320px);
+  }
+}

@@ -1,0 +1,45 @@
+.sec.dark {
+  --paper: var(--bg);
+  --fg: var(--ink);
+  --text: var(--ink);
+  --muted: var(--soft);
+  --head: var(--ink);
+  --hi: var(--glow);
+  --strong: #fffaf0;
+  --ghost: rgb(229 65 63 / 0.55);
+  --rule: #4a4538;
+  --link: var(--ink);
+  --src: var(--soft);
+  --btn-bg: var(--glow);
+  --btn-fg: var(--bg);
+}
+.sec.cream {
+  --paper: var(--cream);
+  --fg: var(--bg);
+  --text: #26231b;
+  --muted: #6b6454;
+  --head: var(--bg);
+  --hi: var(--accent);
+  --strong: var(--bg);
+  --ghost: rgb(193 38 28 / 0.5);
+  --rule: rgb(21 19 15 / 0.35);
+  --link: #3d392f;
+  --src: #3d392f;
+  --btn-bg: var(--bg);
+  --btn-fg: var(--cream);
+}
+.sec.red {
+  --paper: #bf221b;
+  --fg: #f3ead6;
+  --text: #f3ead6;
+  --muted: rgb(243 234 214 / 0.78);
+  --head: #f3ead6;
+  --hi: var(--bg);
+  --strong: #fffaf0;
+  --ghost: rgb(21 19 15 / 0.55);
+  --rule: #8a1912;
+  --link: #f3ead6;
+  --src: #f3ead6;
+  --btn-bg: var(--bg);
+  --btn-fg: #f3ead6;
+}

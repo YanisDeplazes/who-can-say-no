@@ -1,0 +1,59 @@
+---
+import drawing from "../assets/eye.svg?raw";
+---
+
+<div class="eye" set:html={drawing} />
+
+<style lang="scss">
+  .eye {
+    display: block;
+    width: min(60vw, 280px);
+    height: auto;
+    overflow: visible;
+    filter: drop-shadow(0 0 14px rgb(21 19 15 / 0.35));
+    transform-origin: center;
+    animation: blink 7s infinite;
+    align-self: center;
+    margin-top: 8px;
+  }
+  .eye :global(.lid) {
+    fill: #15130f;
+  }
+  .eye :global(.iris) {
+    fill: #f3edda;
+  }
+  .eye :global(.pupil) {
+    fill: #c1261c;
+  }
+  .eye :global(.look) {
+    animation: look 9s ease-in-out infinite;
+  }
+  @keyframes look {
+    0%,
+    100% {
+      transform: translateX(0);
+    }
+    30% {
+      transform: translateX(14px);
+    }
+    62% {
+      transform: translateX(-12px);
+    }
+  }
+  @keyframes blink {
+    0%,
+    93%,
+    100% {
+      transform: scaleY(1);
+    }
+    96% {
+      transform: scaleY(0.06);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .eye,
+    .eye :global(.look) {
+      animation: none;
+    }
+  }
+</style>

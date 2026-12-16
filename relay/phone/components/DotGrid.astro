@@ -1,0 +1,52 @@
+---
+const { total = 100, fill = 0, maybe = 0, cols = 20 } = Astro.props;
+const cells = Array.from({ length: total }, (_, i) =>
+  i < fill ? "on" : i < fill + maybe ? "maybe" : "",
+);
+---
+
+<div class="grid" style={`--cols:${cols}`} aria-hidden="true">
+  {cells.map((kind, i) => (
+    <i class={kind} style={`--i:${i}`} />
+  ))}
+</div>
+<p class="mono cap">
+  <slot />
+</p>
+
+<style lang="scss">
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(var(--cols), 1fr);
+    gap: 3px;
+  }
+  i {
+    aspect-ratio: 1;
+    background: currentColor;
+    opacity: 0.16;
+  }
+  .on,
+  .maybe {
+    background: var(--hi);
+  }
+  .maybe {
+    background: none;
+    box-shadow: inset 0 0 0 2px var(--hi);
+  }
+  :global(.sec.in) .on,
+  :global(.sec.in) .maybe {
+    opacity: 1;
+    transition: opacity 0.25s calc(0.5s + var(--i) * 18ms);
+  }
+  .cap {
+    font-size: 12px;
+    line-height: 1.4;
+    color: var(--muted);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .on,
+    .maybe {
+      opacity: 1;
+    }
+  }
+</style>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 140" aria-hidden="true">
+  <path class="lid" d="M12 70C60 8 180 8 228 70C180 132 60 132 12 70Z" />
+  <g class="look">
+    <circle class="iris" cx="120" cy="70" r="34" />
+    <circle class="pupil" cx="120" cy="70" r="15" />
+  </g>
+</svg>

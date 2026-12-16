@@ -1,0 +1,67 @@
+---
+import Head from "../components/Head.astro";
+import Lines from "../components/Lines.astro";
+import Sources from "../components/Sources.astro";
+
+const c = {
+  head: ["You don't decide", "how long your image <em>stays.</em>"],
+  days: { total: 28, lit: 12 },
+  counter: {
+    pattern: "Day # of 28",
+    final: "Day 12 · police can request footage",
+  },
+  lines: [
+    "In Eindhoven, camera footage must be deleted after four weeks at most (Gemeentewet art. 151c), unless it may be needed for a criminal investigation.",
+    "So the police can have specific footage kept for longer, and the people in it are not told.",
+  ],
+  sources: ["privacy", "gemeentewet"],
+};
+---
+
+<section class="sec cream keep" id="s-keep">
+  <Head lines={c.head} />
+  <div class="days" data-lit={c.days.lit}>
+    {Array.from({ length: c.days.total }, () => (
+      <i />
+    ))}
+  </div>
+  <p
+    class="mono note"
+    data-pattern={c.counter.pattern}
+    data-final={c.counter.final}
+  >
+    {c.counter.pattern.replace("#", "0")}
+  </p>
+  <div class="side">
+    <Lines items={c.lines} />
+    <Sources keys={c.sources} />
+  </div>
+</section>
+
+<script>
+  import "../scripts/screens/keep-days.js";
+</script>
+
+<style lang="scss">
+  .days {
+    display: grid;
+    grid-template-columns: repeat(14, 1fr);
+    gap: 5px;
+
+    i {
+      aspect-ratio: 1;
+      background: currentColor;
+      opacity: 0.15;
+      transition:
+        opacity 0.12s,
+        background 0.12s;
+
+      &:global(.on) {
+        opacity: 1;
+      }
+      &:global(.hold) {
+        background: var(--accent);
+      }
+    }
+  }
+</style>

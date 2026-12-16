@@ -1,0 +1,22 @@
+{
+  "name": "whocansayno-tv",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@vladmandic/face-api": "^1.7.15",
+    "astro": "^7.5.1",
+    "qrcode-generator": "^2.0.4"
+  },
+  "devDependencies": {
+    "prettier": "^3.10.2",
+    "prettier-plugin-astro": "^1.1.2"
+  }
+}

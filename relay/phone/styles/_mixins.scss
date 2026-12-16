@@ -1,0 +1,32 @@
+@mixin full-height {
+  min-height: 100vh;
+  min-height: 100svh;
+}
+
+@mixin fit($property, $vw, $vh) {
+  #{$property}: min(#{$vw}vw, #{$vh}vh);
+  #{$property}: min(#{$vw}vw, #{$vh}svh, #{$vw * 4.3}px);
+}
+
+@mixin button {
+  width: 100%;
+  padding: 18px 20px 16px;
+  border: 0;
+  border-radius: 0;
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  font: 400 clamp(24px, 7vw, 30px) var(--title);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1.1;
+  text-align: center;
+  box-shadow: 5px 5px 0 var(--ghost);
+  transition:
+    transform 0.12s,
+    box-shadow 0.12s;
+
+  &:active {
+    transform: translate(4px, 4px);
+    box-shadow: 1px 1px 0 var(--ghost);
+  }
+}

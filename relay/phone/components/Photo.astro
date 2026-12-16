@@ -1,0 +1,26 @@
+---
+const { src } = Astro.props;
+---
+
+<figure>
+  <img src={src} alt="" loading="lazy" />
+  <figcaption class="mono">
+    <slot />
+  </figcaption>
+</figure>
+
+<style lang="scss">
+  figure {
+    margin: 0 calc(var(--pad) * -1);
+  }
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: #1b140b;
+  }
+  figcaption {
+    padding: 8px var(--pad) 0;
+    color: var(--muted);
+  }
+</style>

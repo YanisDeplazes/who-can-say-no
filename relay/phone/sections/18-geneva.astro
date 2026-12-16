@@ -1,0 +1,30 @@
+---
+import Head from "../components/Head.astro";
+import Lines from "../components/Lines.astro";
+import Sources from "../components/Sources.astro";
+import Photo from "../components/Photo.astro";
+
+const c = {
+  head: ["Someone reached", "for the <em>camera.</em>"],
+  photo: {
+    src: "/photos/geneva.jpg",
+    caption: "Geneva, June 2026 · Photo: Yanis Deplazes",
+  },
+  lines: [
+    "At the G7 protest in Geneva in June a person climbed a pole and took down one of the many street cameras.",
+    "A camera can be taken down by one person, while the system behind it is harder to reach, but not impossible.",
+  ],
+  sources: ["pbs", "geneva"],
+};
+---
+
+<section class="sec cream geneva" id="s-geneva">
+  <Head lines={c.head} />
+  <Photo src={c.photo.src}>{c.photo.caption}</Photo>
+  <div class="side">
+    <Lines items={c.lines} />
+    <Sources keys={c.sources} />
+  </div>
+</section>
+
+<style lang="scss"></style>

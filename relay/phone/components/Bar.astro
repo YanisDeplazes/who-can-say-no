@@ -1,0 +1,105 @@
+---
+const onscreen = "ON THE SCREEN";
+---
+
+<header class="bar dark" id="bar" hidden>
+  <span class="num" data-number></span>
+  <span class="onscreen" data-onscreen hidden>
+    {onscreen}
+  </span>
+  <span class="count"></span>
+  <i class="line"></i>
+</header>
+
+<style lang="scss">
+  .bar {
+    position: fixed;
+    inset: 0 0 auto 0;
+    @media (min-width: 600px) {
+      left: 50%;
+      right: auto;
+      width: 430px;
+      translate: -50% 0;
+    }
+    z-index: 10;
+    height: var(--top);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: env(safe-area-inset-top, 0px) var(--pad) 0;
+    font: 400 13px var(--mono);
+    transition:
+      background 0.3s,
+      color 0.3s;
+
+    &.dark {
+      background: var(--bg);
+      color: var(--ink);
+    }
+    &.cream {
+      background: var(--cream);
+      color: var(--bg);
+    }
+    &.red {
+      background: #bf221b;
+      color: #f3ead6;
+    }
+  }
+  .bar::before {
+    content: "";
+    position: absolute;
+    inset: auto 0 100% 0;
+    height: 160px;
+    background: inherit;
+    transition: inherit;
+  }
+  .bar.dark .num {
+    background: var(--glow);
+    color: var(--bg);
+  }
+  .bar.cream .num {
+    background: var(--accent);
+    color: var(--cream);
+  }
+  .bar.red .num {
+    background: var(--bg);
+    color: #f3ead6;
+  }
+  .line {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 2px;
+    width: 0;
+    background: currentColor;
+    transition: width 0.4s;
+  }
+  .onscreen {
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    &::before {
+      content: "";
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      margin-right: 6px;
+      border-radius: 50%;
+      background: var(--glow);
+      animation: onscreen 1.4s steps(2) infinite;
+    }
+  }
+  .bar.red .onscreen::before {
+    background: var(--bg);
+  }
+  @keyframes onscreen {
+    50% {
+      opacity: 0.2;
+    }
+  }
+  .num {
+    min-width: 32px;
+    height: 32px;
+    font: 400 20px var(--title);
+    letter-spacing: 0.02em;
+  }
+</style>

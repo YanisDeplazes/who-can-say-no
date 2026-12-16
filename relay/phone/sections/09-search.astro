@@ -1,0 +1,137 @@
+---
+import Head from "../components/Head.astro";
+import Lines from "../components/Lines.astro";
+import Sources from "../components/Sources.astro";
+
+const c = {
+  head: ["No <em>faces</em>", "needed."],
+  photo: "/photos/search.jpg",
+  boxes: [
+    { kind: "maybe", left: 46.1, top: 54.2, width: 17.2, height: 41.4 },
+    {
+      kind: "match",
+      left: 5,
+      top: 8.3,
+      width: 17.2,
+      height: 41.4,
+      tag: "MATCH",
+    },
+  ],
+  query: { label: "search", text: "black top, shorts", result: "1 match" },
+  caption: "Simulation. Photo: Joaquin Carfagna, Pexels. Faces blurred.",
+  lines: [
+    "Live facial recognition by police in public is mostly banned in the EU. But an AI-search afterwards isn't.",
+    "Dutch police use BriefCam to search videos by clothing type and colour. In the US, police use Flock to find people with plain-text prompts.",
+    "As long as footage is kept in a system, police can search it.",
+  ],
+  sources: ["euBan", "policeSearch", "flockSearch"],
+};
+---
+
+<section class="sec dark search" id="s-search">
+  <Head lines={c.head} />
+  <div class="find">
+    <img src={c.photo} alt="" />
+    {c.boxes.map((box) => (
+      <span
+        class={`box ${box.kind}`}
+        style={`left: ${box.left}%; top: ${box.top}%; width: ${box.width}%; height: ${box.height}%`}
+      >
+        {box.tag && <em>{box.tag}</em>}
+      </span>
+    ))}
+  </div>
+  <p class="query mono">
+    <i>{c.query.label}</i>
+    <span class="typed" data-text={c.query.text}></span>
+    <span class="result" data-result={c.query.result}></span>
+  </p>
+  <p class="mono caption">{c.caption}</p>
+  <div class="side">
+    <Lines items={c.lines} />
+    <Sources keys={c.sources} />
+  </div>
+</section>
+
+<script>
+  import "../scripts/screens/search-demo.js";
+</script>
+
+<style lang="scss">
+  .search {
+    --mark: var(--glow);
+  }
+  .find {
+    position: relative;
+    margin: 0 calc(var(--pad) * -1);
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+      background: #1b140b;
+    }
+    &:global(.both) .box,
+    &:global(.one) .match {
+      opacity: 1;
+    }
+  }
+  .box {
+    position: absolute;
+    border: 3px solid var(--mark);
+    opacity: 0;
+    transition: opacity 0.3s;
+
+    em {
+      position: absolute;
+      left: -3px;
+      top: -3px;
+      padding: 3px 6px;
+      background: var(--mark);
+      color: var(--bg);
+      font: 400 11px var(--mono);
+      line-height: 1;
+      font-style: normal;
+    }
+  }
+  .query {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    min-height: 50px;
+    padding: 12px 14px;
+    border: 1px solid var(--rule);
+
+    i {
+      font-style: normal;
+      color: var(--soft);
+      text-transform: uppercase;
+    }
+    .typed::after {
+      content: "";
+      display: inline-block;
+      width: 8px;
+      height: 1em;
+      margin-left: 2px;
+      vertical-align: -2px;
+      background: var(--ink);
+      animation: caret 1s steps(2) infinite;
+    }
+    .result {
+      margin-left: auto;
+      white-space: nowrap;
+      color: var(--mark);
+      font-weight: 700;
+    }
+  }
+  @keyframes caret {
+    50% {
+      opacity: 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .query .typed::after {
+      animation: none;
+    }
+  }
+</style>

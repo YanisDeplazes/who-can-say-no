@@ -1,0 +1,72 @@
+---
+const {
+  id,
+  choices = [],
+  note = "Your answer is on the screen.",
+} = Astro.props;
+---
+
+<div class="ask" data-ask={id}>
+  <div class="buttons" data-choices>
+    {choices.map((c) => (
+      <button data-action={c.action}>{c.label}</button>
+    ))}
+  </div>
+  <div class="answer" data-answer hidden>
+    {note && (
+      <p class="mono note" data-onscreen-note hidden>
+        {note}
+      </p>
+    )}
+    <slot />
+  </div>
+</div>
+
+<script>
+  import { state } from "../scripts/state.js";
+
+  for (const ask of document.querySelectorAll("[data-ask]")) {
+    ask.addEventListener("click", (event) => {
+      const button = event.target.closest("button[data-action]");
+      if (!button || state.answers[ask.dataset.ask]) return;
+      state.answers[ask.dataset.ask] = button.dataset.action;
+      state.link?.send({
+        t: "tap",
+        key: ask.dataset.ask,
+        action: button.dataset.action,
+      });
+      for (const word of ask.querySelectorAll("[data-chosen]"))
+        word.textContent = button.textContent;
+      ask.querySelector("[data-choices]").hidden = true;
+      ask.querySelector("[data-answer]").hidden = false;
+      for (const line of ask.querySelectorAll("[data-onscreen-note]"))
+        line.hidden = !state.you;
+    });
+  }
+</script>
+
+<style lang="scss">
+  @use "../styles/mixins" as *;
+
+  .ask {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  button {
+    @include button;
+  }
+  .note {
+    color: var(--hi);
+  }
+  .answer {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+</style>

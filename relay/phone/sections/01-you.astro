@@ -1,0 +1,109 @@
+---
+import Head from "../components/Head.astro";
+import Sources from "../components/Sources.astro";
+import Selfie from "../components/Selfie.astro";
+
+const c = {
+  head: ["Your phone asked you."],
+  headAfter: ["The street camera <b>didn't.</b>"],
+
+  noPicture: "No picture. Your phone's data is still read.",
+  denied: {
+    no: "You said no to the camera. The screen took your picture anyway.",
+    na: "Your phone has no camera. The screen took your picture anyway.",
+  },
+  cue: "Scroll ↓",
+  sources: ["designation"],
+};
+---
+
+<section class="sec red you" id="s-you">
+  <Head lines={c.head} />
+  <Selfie />
+  <p class="mono denied" data-nopic hidden>
+    {c.noPicture}
+  </p>
+  <p class="mono denied" data-denied="no" hidden>
+    {c.denied.no}
+  </p>
+  <p class="mono denied" data-denied="na" hidden>
+    {c.denied.na}
+  </p>
+  <Head lines={c.headAfter} />
+  <Sources keys={c.sources} />
+  <button class="mono cue" data-cue><span>{c.cue}</span></button>
+</section>
+
+<script>
+  import { on } from "../scripts/state.js";
+  import { showNoPicture } from "../scripts/view.js";
+
+  on("mount", showNoPicture);
+
+  // The cue shows only while you are at the top; tap it to go to the next screen.
+  const cue = document.querySelector("[data-cue]");
+  if (cue) {
+    const check = () => cue.classList.toggle("gone", scrollY > 40);
+    addEventListener("scroll", check, { passive: true });
+    cue.addEventListener("click", () =>
+      document.getElementById("s-took")?.scrollIntoView({ behavior: "smooth" }),
+    );
+  }
+</script>
+
+<style lang="scss">
+  @use "../styles/mixins" as *;
+
+  .you {
+    position: relative;
+    height: 100vh;
+    height: 100svh;
+    min-height: 0;
+    overflow: hidden;
+    gap: 18px;
+    padding-bottom: calc(48px + var(--low));
+
+    :global(.head) {
+      flex: none;
+      @include fit(font-size, 18.5, 9.4);
+    }
+  }
+  .denied {
+    flex: none;
+    font-size: 14px;
+    line-height: 1.35;
+    color: var(--bg);
+  }
+  .cue {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: calc(8px + var(--low));
+    width: max-content;
+    margin: 0 auto;
+    padding: 6px 10px;
+    border: 0;
+    background: none;
+    color: var(--fg);
+    cursor: pointer;
+
+    span {
+      display: inline-block;
+      animation: nudge 1.6s ease-in-out infinite;
+    }
+  }
+  .you > .cue:global(.gone) {
+    opacity: 0 !important;
+    pointer-events: none;
+  }
+  @keyframes nudge {
+    50% {
+      transform: translateY(6px);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cue span {
+      animation: none;
+    }
+  }
+</style>

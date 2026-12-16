@@ -1,0 +1,24 @@
+{
+  "name": "whocansayno-relay",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently -k -n worker,phone -c gray,red \"wrangler dev --port 8788\" \"astro dev\"",
+    "build": "astro build",
+    "preview": "astro preview",
+    "deploy": "astro build && wrangler deploy --assets ./dist"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1",
+    "prettier": "^3.10.2",
+    "prettier-plugin-astro": "^1.1.2",
+    "sass": "^1.109.0",
+    "wrangler": "^4.171.0"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "dependencies": {
+    "astro": "^7.5.1"
+  }
+}

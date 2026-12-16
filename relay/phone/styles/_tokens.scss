@@ -1,0 +1,70 @@
+@use "mixins" as *;
+
+:root {
+  --bg: #15130f;
+  --ink: #f3edda;
+  --cream: #e9e1cb;
+  --soft: #a39c88;
+  --accent: #c1261c;
+  --glow: #e5413f;
+  --title: "Anton", Impact, "Arial Narrow", sans-serif;
+  --font: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --mono: "IBM Plex Mono", "Courier New", ui-monospace, monospace;
+  --pad: max(
+    28px,
+    env(safe-area-inset-left, 0px),
+    env(safe-area-inset-right, 0px)
+  );
+  --bar: 40px;
+  --top: calc(var(--bar) + env(safe-area-inset-top, 0px));
+  --low: env(safe-area-inset-bottom, 0px);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+html {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  font-synthesis: none;
+  scroll-padding-top: var(--top);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+body {
+  @include full-height;
+  @media (min-width: 600px) {
+    max-width: 430px;
+    margin: 0 auto;
+  }
+}
+[hidden] {
+  display: none !important;
+}
+
+.mono {
+  font: 400 clamp(13px, 3.7vw, 17px) var(--mono);
+  line-height: 1.45;
+}
+.foot,
+.caption,
+.note {
+  color: var(--muted);
+}
+.num {
+  display: inline-grid;
+  place-items: center;
+  min-width: 44px;
+  height: 44px;
+  padding: 0 10px;
+  background: var(--ink);
+  color: var(--accent);
+  font: 400 26px var(--title);
+
+  &:empty {
+    display: none;
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "who-can-say-no",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.23.4" },
+  "scripts": {
+    "install:all": "npm ci --prefix relay && npm ci --prefix tv",
+    "dev:relay": "npm run dev --prefix relay",
+    "dev:tv": "npm run dev --prefix tv",
+    "deploy:relay": "npm run deploy --prefix relay",
+    "demo": "node demo/build.mjs",
+    "demo:preview": "npx --yes http-server demo-site -p 8080 -c-1"
+  }
+}

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="duo" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values="0.3 0.59 0.11 0 0  0.3 0.59 0.11 0 0  0.3 0.59 0.11 0 0  0 0 0 1 0" />
+      <feComponentTransfer>
+        <feFuncR type="table" tableValues="0.082 0.15 0.35 0.62 0.84 0.953" />
+        <feFuncG type="table" tableValues="0.075 0.13 0.30 0.57 0.81 0.929" />
+        <feFuncB type="table" tableValues="0.059 0.10 0.24 0.48 0.72 0.855" />
+      </feComponentTransfer>
+    </filter>
+  </defs>
+</svg>

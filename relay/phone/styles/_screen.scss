@@ -1,0 +1,15 @@
+@use "mixins" as *;
+.sec {
+  @include full-height;
+  padding: calc(var(--top) + 3svh) var(--pad) calc(8svh + var(--low));
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  background: var(--paper);
+  color: var(--fg);
+}
+
+// Lines and Sources sit in one wrapper; on a phone the wrapper is invisible, on a wide window it becomes the right-hand panel (see _desktop.scss).
+.side {
+  display: contents;
+}

@@ -1,0 +1,25 @@
+---
+import Head from "../components/Head.astro";
+import Lines from "../components/Lines.astro";
+import Sources from "../components/Sources.astro";
+import PowerStack from "../components/PowerStack.astro";
+
+const c = {
+  head: ["And your", "<em>own device?</em>"],
+  lines: [
+    "Some cameras that are hooked into this system are privately owned.",
+    "In the US, Fusus sells hardware that connects private cameras to police networks, where officers can open live feeds. And footage from Ring doorbells can be requested by police.",
+    "But in the Netherlands the privacy regulator says a camera aimed at the neighbours or the street is not allowed just like that.",
+  ],
+  sources: ["ringFlock", "effFusus", "nosAp"],
+};
+---
+
+<section class="sec dark owners" id="s-owners">
+  <Head lines={c.head} />
+  <PowerStack lit={4} from={4} owners />
+  <div class="side">
+    <Lines items={c.lines} />
+    <Sources keys={c.sources} />
+  </div>
+</section>

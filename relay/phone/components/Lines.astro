@@ -1,0 +1,24 @@
+---
+const { items = [] } = Astro.props;
+---
+
+<div class="lines">
+  {items.map((text) => (
+    <p set:html={text} />
+  ))}
+  <slot />
+</div>
+
+<style lang="scss">
+  .lines {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    :global(p) {
+      font: 400 clamp(17px, 4.6vw, 20px) var(--font);
+      line-height: 1.45;
+      color: var(--text);
+    }
+  }
+</style>

@@ -1,0 +1,60 @@
+$ease: cubic-bezier(0.22, 0.8, 0.3, 1);
+.js .sec > * {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.15s linear,
+    transform 0.15s linear;
+}
+.js .sec.in > * {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.7s $ease,
+    transform 0.7s $ease;
+}
+@for $i from 2 through 8 {
+  .js .sec.in > :nth-child(#{$i}) {
+    transition-delay: 0.05s * ($i - 1);
+  }
+}
+.js .sec .head {
+  clip-path: inset(-10% 100% -10% -2%);
+  transition: clip-path 0.15s linear;
+}
+.js .sec.in .head {
+  clip-path: inset(-10% -6% -10% -2%);
+  transition:
+    clip-path 0.9s cubic-bezier(0.7, 0, 0.2, 1) 0.1s,
+    opacity 0.7s $ease,
+    transform 0.7s $ease;
+}
+.js .sec [data-stagger] > * {
+  opacity: 0;
+  transform: translateX(-16px);
+  transition:
+    opacity 0.15s linear,
+    transform 0.15s linear;
+}
+.js .sec.in [data-stagger] > * {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.6s $ease,
+    transform 0.6s $ease;
+  @for $i from 1 through 12 {
+    &:nth-child(#{$i}) {
+      transition-delay: 0.35s + $i * 0.16s;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .js .sec > *,
+  .js .sec .head,
+  .js .sec [data-stagger] > * {
+    clip-path: none;
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

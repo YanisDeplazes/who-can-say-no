@@ -1,0 +1,134 @@
+---
+import Head from "../components/Head.astro";
+import Lines from "../components/Lines.astro";
+import Ask from "../components/Ask.astro";
+import Eye from "../components/Eye.astro";
+import Selfie from "../components/Selfie.astro";
+
+const c = {
+  you: "You are",
+  head: [
+    "Are you <em>okay</em>",
+    "with being",
+    "watched",
+    "every day",
+    "by a system",
+    "that never",
+    "lets you",
+    "say no?",
+  ],
+  lines: [],
+  choices: [
+    { label: "Yes", action: "yes" },
+    { label: "No", action: "no" },
+  ],
+  onScreen: "",
+  after: [],
+};
+---
+
+<section class="sec red final" id="s-final">
+  <p class="you">
+    <span class="mono">{c.you}</span>
+    <span class="num" data-number></span>
+  </p>
+  <Selfie square />
+  <Head lines={c.head} />
+  <Lines items={c.lines} />
+  <Ask id="final" note="" choices={c.choices}>
+    <p class="mono note" data-onscreen-note hidden set:html={c.onScreen} />
+    <Lines items={c.after} />
+  </Ask>
+  <Eye />
+</section>
+
+<script>
+  import { state } from "../scripts/state.js";
+
+  const section = document.querySelector<HTMLElement>("#s-final")!;
+
+  section.addEventListener("click", (event) => {
+    const button = (event.target as HTMLElement).closest(
+      '[data-ask="final"] button[data-action]',
+    ) as HTMLElement | null;
+    if (!button) return;
+    section.classList.add("answered");
+    section
+      .querySelector(".eye")
+      ?.scrollIntoView({ behavior: "smooth", block: "center" });
+    if (button.dataset.action !== "no") return;
+    state.mine.img = null;
+    section.classList.add("refused");
+    setTimeout(() => {
+      for (const img of section.querySelectorAll("[data-selfie] img")) {
+        img.removeAttribute("src");
+      }
+    }, 800);
+  });
+</script>
+
+<style lang="scss">
+  @use "../styles/mixins" as *;
+
+  .you {
+    &:has(.num:empty) {
+      display: none;
+    }
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    .num {
+      min-width: 0;
+      height: auto;
+      padding: 4px 16px 0;
+      font: 400 clamp(52px, 17vw, 84px) / 1.05 var(--title);
+      background: var(--bg);
+      color: #f3ead6;
+      box-shadow: 5px 5px 0 var(--ghost);
+    }
+  }
+  .answered :global(.head) {
+    opacity: 0.35;
+    transition: opacity 0.8s;
+  }
+  .answered :global(.eye) {
+    margin: auto;
+  }
+  .refused .you,
+  .refused :global([data-selfie]) {
+    opacity: 0;
+    transition: opacity 0.6s;
+  }
+  .refused :global(.eye) {
+    animation: shut 1.2s 0.5s ease-in-out forwards;
+  }
+  .refused :global(.eye .look) {
+    animation: none;
+    opacity: 0;
+    transition: opacity 0.2s 0.7s;
+  }
+  @keyframes shut {
+    35% {
+      transform: scaleY(0.05);
+      opacity: 1;
+    }
+    65% {
+      transform: scaleY(0.05);
+      opacity: 1;
+    }
+    100% {
+      transform: scaleY(0.05);
+      opacity: 0;
+    }
+  }
+  .note {
+    color: var(--text);
+
+    em {
+      font-style: normal;
+      text-transform: uppercase;
+      color: var(--hi);
+    }
+  }
+</style>

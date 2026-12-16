@@ -1,0 +1,24 @@
+---
+import Head from "../components/Head.astro";
+import Lines from "../components/Lines.astro";
+import Sources from "../components/Sources.astro";
+import PowerStack from "../components/PowerStack.astro";
+
+const c = {
+  head: ["Follow", "the <em>money.</em>"],
+  lines: [
+    "Investors fund the companies while cities and police pay them with public money.",
+    "So the companies earn from it and the investors back them, while the public pays for them.",
+  ],
+  sources: [],
+};
+---
+
+<section class="sec cream pays" id="s-pays">
+  <Head lines={c.head} />
+  <PowerStack lit={4} from={4} owners />
+  <div class="side">
+    <Lines items={c.lines} />
+    <Sources keys={c.sources} />
+  </div>
+</section>

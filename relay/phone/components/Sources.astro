@@ -1,0 +1,48 @@
+---
+import { S } from "../data/sources.js";
+
+const { keys = [] } = Astro.props;
+const list = keys.map((key) => {
+  if (!S[key])
+    throw new Error(`Unknown source "${key}": add it to data/sources.js`);
+  return S[key];
+});
+---
+
+{list.length > 0 && (
+  <p class="sources">
+    <span>{list.length > 1 ? "Sources" : "Source"}</span>
+    {list.map((item) =>
+      /^https:\/\//.test(item.url || "") ? (
+        <a href={item.url} target="_blank" rel="noopener noreferrer">
+          {item.label} ↗
+        </a>
+      ) : (
+        <span>{item.label}</span>
+      ),
+    )}
+  </p>
+)}
+
+<style lang="scss">
+  .sources {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    margin-top: auto;
+    font: 400 clamp(13px, 3.6vw, 16px) var(--mono);
+    line-height: 1.3;
+    color: var(--src);
+
+    span:first-child {
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    a {
+      padding: 0px 0;
+      color: var(--link);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+  }
+</style>

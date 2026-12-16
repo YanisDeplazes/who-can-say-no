@@ -1,0 +1,28 @@
+---
+import Head from "../components/Head.astro";
+import Lines from "../components/Lines.astro";
+import Sources from "../components/Sources.astro";
+import Ask from "../components/Ask.astro";
+
+const c = {
+  head: ["Do you feel", "<em>safer?</em>"],
+  choices: [
+    { label: "Yes", action: "yes" },
+    { label: "No", action: "no" },
+  ],
+  lines: [],
+  sources: [],
+};
+---
+
+<section class="sec dark safe" id="s-safe">
+  <Head lines={c.head} />
+  <Ask id="safe" choices={c.choices}>
+    <div class="side">
+      <Lines items={c.lines} />
+      <Sources keys={c.sources} />
+    </div>
+  </Ask>
+</section>
+
+<style lang="scss"></style>

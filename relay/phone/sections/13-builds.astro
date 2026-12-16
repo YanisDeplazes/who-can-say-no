@@ -1,0 +1,25 @@
+---
+import Head from "../components/Head.astro";
+import Lines from "../components/Lines.astro";
+import Sources from "../components/Sources.astro";
+import PowerStack from "../components/PowerStack.astro";
+
+const c = {
+  head: ["Who <em>funds</em>", "the camera companies?"],
+  lines: [
+    "Flock, a US company, is backed by investors such as Andreessen Horowitz and Tiger Global.",
+    "It raised $500M at an $8.3B valuation in August 2026, and made $300M+ in revenue in 2024.",
+    "For the suppliers in Eindhoven I found no information on who owns or funds them.",
+  ],
+  sources: ["dealroom", "techcrunch"],
+};
+---
+
+<section class="sec dark builds" id="s-builds">
+  <Head lines={c.head} />
+  <PowerStack lit={4} from={3} />
+  <div class="side">
+    <Lines items={c.lines} />
+    <Sources keys={c.sources} />
+  </div>
+</section>

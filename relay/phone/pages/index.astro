@@ -1,0 +1,63 @@
+---
+import "../styles/global.scss";
+import duotone from "../assets/duotone.svg?raw";
+import Bar from "../components/Bar.astro";
+import Join from "../sections/00-join.astro";
+import SYou from "../sections/01-you.astro";
+import STook from "../sections/02-took.astro";
+import SData from "../sections/03-data.astro";
+import SScale from "../sections/05-scale.astro";
+import SKeep from "../sections/08-keep.astro";
+import SSearch from "../sections/09-search.astro";
+import SReach from "../sections/10-reach.astro";
+import SCamera from "../sections/11-camera.astro";
+import SRuns from "../sections/12-runs.astro";
+import SBuilds from "../sections/13-builds.astro";
+import SOwners from "../sections/14-owners.astro";
+import SPays from "../sections/15-pays.astro";
+import SSafe from "../sections/16-safe.astro";
+import SCarried from "../sections/17-carried.astro";
+import SGeneva from "../sections/18-geneva.astro";
+import SPushback from "../sections/19-pushback.astro";
+import SFinal from "../sections/20-final.astro";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#15130f" />
+    <title>Who can say no to being seen?</title>
+  </head>
+  <body>
+    <Fragment set:html={duotone} />
+    <Join />
+    <Bar />
+    <main id="story" hidden>
+      <SYou />
+      <STook />
+      <SData />
+      <SScale />
+      <SKeep />
+      <SSearch />
+      <SReach />
+      <SCamera />
+      <SRuns />
+      <SBuilds />
+      <SOwners />
+      <SPays />
+      <SSafe />
+      <SCarried />
+      <SGeneva />
+      <SPushback />
+      <SFinal />
+    </main>
+    <script>
+      import "../scripts/main.js";
+    </script>
+  </body>
+</html>

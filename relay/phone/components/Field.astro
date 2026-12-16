@@ -1,0 +1,55 @@
+---
+const { total = 83000 } = Astro.props;
+---
+
+<div class="field" aria-hidden="true">
+  <canvas data-total={total}></canvas>
+</div>
+<p class="mono cap">
+  <slot />
+</p>
+
+<script>
+  const COLS = matchMedia("(min-width: 1000px) and (min-height: 540px)").matches
+    ? 420
+    : 170;
+  for (const canvas of document.querySelectorAll<HTMLCanvasElement>(
+    "canvas[data-total]",
+  )) {
+    const total = Number(canvas.dataset.total);
+    const rows = Math.ceil(total / COLS);
+    const scale = 2 * Math.max(2, window.devicePixelRatio || 1);
+    canvas.width = COLS * scale;
+    canvas.height = rows * scale;
+    const g = canvas.getContext("2d");
+    if (!g) continue;
+    g.fillStyle = getComputedStyle(canvas).color;
+    const dot = scale / 2;
+    for (let i = 0; i < total; i++)
+      g.fillRect((i % COLS) * scale, Math.floor(i / COLS) * scale, dot, dot);
+  }
+</script>
+
+<style lang="scss">
+  canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    color: var(--hi);
+    opacity: 0.16;
+  }
+  :global(.sec.in) canvas {
+    opacity: 1;
+    transition: opacity 1.6s 0.5s;
+  }
+  .cap {
+    font-size: 12px;
+    line-height: 1.4;
+    color: var(--muted);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    canvas {
+      opacity: 1;
+    }
+  }
+</style>

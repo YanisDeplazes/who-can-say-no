@@ -1,0 +1,23 @@
+---
+import Head from "../components/Head.astro";
+import Lines from "../components/Lines.astro";
+import Sources from "../components/Sources.astro";
+import PowerStack from "../components/PowerStack.astro";
+
+const c = {
+  head: ["Who <em>pays</em>", "for the camera?"],
+  lines: [
+    "Cities and police pay for public cameras with public money. That money comes from taxpayers and, as far as I found, they were not asked.",
+  ],
+  sources: ["alpharetta", "privacy", "gemeentewet"],
+};
+---
+
+<section class="sec dark camera" id="s-camera">
+  <Head lines={c.head} />
+  <PowerStack lit={2} from={0} />
+  <div class="side">
+    <Lines items={c.lines} />
+    <Sources keys={c.sources} />
+  </div>
+</section>

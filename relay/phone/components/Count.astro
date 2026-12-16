@@ -1,0 +1,39 @@
+---
+const { to, plus = false } = Astro.props;
+const text = Number(to).toLocaleString("en-US") + (plus ? "+" : "");
+---
+
+<span data-count={to} data-plus={plus ? "+" : ""}>
+  {text}
+</span>
+
+<script>
+  import { on } from "../scripts/state.js";
+
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  on("mount", () => {
+    if (still) return;
+    for (const node of document.querySelectorAll("[data-count]")) {
+      const to = Number(node.dataset.count);
+      let frame = 0;
+      node.textContent = "0";
+      const section = node.closest(".sec");
+      section?.addEventListener("enter", () => {
+        const start = performance.now();
+        const tick = (now) => {
+          const t = Math.min(1, (now - start) / 1600);
+          const value = Math.round(to * (1 - (1 - t) ** 3));
+          node.textContent =
+            value.toLocaleString("en-US") + (t === 1 ? node.dataset.plus : "");
+          if (t < 1) frame = requestAnimationFrame(tick);
+        };
+        cancelAnimationFrame(frame);
+        frame = requestAnimationFrame(tick);
+      });
+      section?.addEventListener("leave", () => {
+        cancelAnimationFrame(frame);
+        node.textContent = "0";
+      });
+    }
+  });
+</script>

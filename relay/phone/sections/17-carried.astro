@@ -1,0 +1,43 @@
+---
+import Head from "../components/Head.astro";
+import Lines from "../components/Lines.astro";
+import Sources from "../components/Sources.astro";
+import Photo from "../components/Photo.astro";
+
+// HIS_WORDS: set to true once the man in the photos has agreed to the wording.
+const HIS_WORDS = false;
+
+const c = {
+  head: ["What does it <em>cost</em>", "to say no?"],
+  photos: [
+    {
+      src: "/photos/amsterdam-pavement.jpg",
+      caption:
+        "Photo: Yanis Deplazes / Hans Lucas",
+    },
+    {
+      src: "/photos/amsterdam-carried.jpg",
+      caption: "Photo: Yanis Deplazes / Hans Lucas",
+    },
+  ],
+  lines: [
+    "Protesters occupied the site of a planned Microsoft data centre in Amsterdam in November, saying it could support AI warfare and Israel's military in Gaza.",
+    "The Guardian reported that Israel's Unit 8200 has stored data on phone calls from surveillance of Palestinians on Microsoft's Azure cloud.",
+    "Riot police cleared the site and arrested up to 200 people.",
+  ],
+  sources: ["msUnit8200", "meeAmsterdam", "nhArrests", "pvddPepper"],
+};
+---
+
+<section class="sec dark carried" id="s-carried">
+  <Head lines={c.head} />
+  <div class="side">
+    <Lines items={[...c.lines]} />
+    <Sources keys={c.sources} />
+  </div>
+  {c.photos.map((photo) => (
+    <Photo src={photo.src}>{photo.caption}</Photo>
+  ))}
+</section>
+
+<style lang="scss"></style>

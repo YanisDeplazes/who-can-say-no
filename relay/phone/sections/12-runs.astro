@@ -1,0 +1,25 @@
+---
+import Head from "../components/Head.astro";
+import Lines from "../components/Lines.astro";
+import Sources from "../components/Sources.astro";
+import PowerStack from "../components/PowerStack.astro";
+
+const c = {
+  head: ["Where does", "the money <em>go?</em>"],
+  lines: [
+    "The money goes to the companies that make the cameras and the software.",
+    "In the US, Flock's list price is $3,000–5,200 per camera a year.",
+    "In Eindhoven the cameras come from suppliers (VCS Observation, Tele-event) and run on software from Genetec.",
+  ],
+  sources: ["alpharetta", "privacy", "genetec", "eindhovenVms"],
+};
+---
+
+<section class="sec cream runs" id="s-runs">
+  <Head lines={c.head} />
+  <PowerStack lit={3} from={2} />
+  <div class="side">
+    <Lines items={c.lines} />
+    <Sources keys={c.sources} />
+  </div>
+</section>
